@@ -205,7 +205,23 @@ Count := JsonConvert.DeserializeSequence<TCustomer>(Json,
 
 For a top-level array the handler receives one finished element at a time and owns it. Memory use depends on the size of one element, not on the count. `DeserializeSequenceFromStream` and `DeserializeSequenceFromFile` take a stream or file name; `TJsonElementSequence` (`NativeJson.Sequence`) is the same reader without a callback.
 
-The stream variants read the whole stream into memory first.
+The `...FromStream` and `...FromFile` variants above read the whole stream into memory first. For a file or stream that should not be loaded completely, use the incremental variants:
+
+```pascal
+Count := JsonConvert.DeserializeSequenceFromFileIncremental<TCustomer>('customers.json',
+  procedure(Item: TCustomer)
+  begin
+    Process(Item);
+    Item.Free;
+  end);
+```
+
+`DeserializeSequenceIncremental<T>(Stream, ...)` does the same for any `TStream`, starting at its current position. The stream is read in blocks (64 KB by default); the text of one element at a time is held in memory and handed to the same parser as before, so peak memory is one block plus one element, whatever the size of the file, and there is no 2 GB limit. `TJsonStreamElementSequence` (`NativeJson.Stream`) is the same reader without a callback and with two settings: the block size of the constructor and `MaxElementLength` (default 64 million characters; a longer element raises `EJsonSequenceError`, `0` turns the limit off).
+
+- UTF-8 (with or without BOM) and UTF-16 with BOM are recognized; a multi-byte character may be split between two blocks. Invalid UTF-8 bytes become U+FFFD.
+- `Settings.Json5` is honored, including single-quoted strings and trailing commas.
+- Errors name the element and the line where it started (`Element 2, starting at line 3: ...`); the position inside the message is relative to that element.
+- Results are the same as the string-based reader for every input in the tests, at block sizes from 1 byte up. The string-based methods and the parser are unchanged.
 
 ## Validation rules from attributes
 

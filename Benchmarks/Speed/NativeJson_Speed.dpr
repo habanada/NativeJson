@@ -29,6 +29,8 @@ uses
   NativeJson.Dom.Io,
   NativeJson.Main,
   NativeJson.Settings,
+  NativeJson.Sequence,
+  NativeJson.Stream,
   Speed.Model in 'Speed.Model.pas';
 
 const
@@ -259,6 +261,51 @@ begin
   end;
 end;
 
+procedure RunSequence(const Text: string);
+var
+  ArrayText: string;
+  Bytes: TBytes;
+  Bytes64: Integer;
+begin
+  ArrayText := Copy(Text, 10, Length(Text) - 10);
+  Bytes := TEncoding.UTF8.GetBytes(ArrayText);
+  Bytes64 := Length(ArrayText);
+  Writeln;
+  Writeln('Sequence reading, the records as DOM elements one by one');
+  Measure('string reader', Bytes64,
+    procedure
+    var
+      Seq: TJsonElementSequence;
+      Item: TNativeValue;
+    begin
+      Seq := TJsonElementSequence.Create(ArrayText);
+      try
+        while Seq.NextItem(Item) do Item.Free;
+      finally
+        Seq.Free;
+      end;
+    end);
+  Measure('stream reader, 64 KB', Bytes64,
+    procedure
+    var
+      Stream: TBytesStream;
+      Seq: TJsonStreamElementSequence;
+      Item: TNativeValue;
+    begin
+      Stream := TBytesStream.Create(Bytes);
+      try
+        Seq := TJsonStreamElementSequence.Create(Stream);
+        try
+          while Seq.NextItem(Item) do Item.Free;
+        finally
+          Seq.Free;
+        end;
+      finally
+        Stream.Free;
+      end;
+    end);
+end;
+
 var
   Records, Numbers, Strings: string;
 
@@ -278,6 +325,7 @@ begin
     RunDocument('Numbers (doubles with 15 to 17 digits)', Numbers);
     RunDocument('Strings with escapes', Strings);
     RunMapping(Records);
+    RunSequence(Records);
   except
     on E: Exception do
     begin

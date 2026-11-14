@@ -10,7 +10,7 @@ Production units live directly in `src/` with their `NativeJson.*` names. Consum
 | Reading | `Core.Tokens`, `Core.Tokenizer` (strict JSON, opt-in JSON5), `Core.Reader` |
 | DOM | `Dom.Value`, `Dom.Primitive`, `Dom.JsonObject`, `Dom.JsonArray`, `Dom.Io` (text to DOM and back without RTTI), `ExactNumber`, `Comparer`, `Linq` |
 | Writing | `Serializer.Writer` (own UTF-8 byte buffer for streams), `Serializer.Core`, `Serializer.Converter` |
-| Reading into objects | `Deserializer.Core`, `Deserializer.Activator`, `Deserializer.Generics`, `Sequence` (top-level arrays element by element) |
+| Reading into objects | `Deserializer.Core`, `Deserializer.Activator`, `Deserializer.Generics`, `Sequence`, `Stream` (top-level arrays element by element, from a string or incrementally from a stream) |
 | Configuration | `Settings`, `Attributes`, `Fluent`, `NamingStrategy`, `Rtti.Cache`, `Dynamic` (duck-typed lists and maps) |
 | Converters | `Converters.Standard`, `.System`, `.Classes`, `.DB`, `.Vcl`, `.Graphics`, `.Fmx` |
 | Validation | `Validation` (runtime rules from attributes), `Schema.Attributes`, `Schema.Generator`, `Schema.Validator`, `Schema.Validation`, `Schema.Registry`, `Schema.Decimal` |
@@ -41,7 +41,7 @@ Compiler differences are confined to `NativeJson.Compat` and `NativeJson.inc`. E
 | `Tests/AttribInheritInterfacesStreamsTest` | Integration suite with its own model and runner |
 | `Benchmarks` | `JsonDeathmatch`, `BigDataTest` |
 
-Every entry point has its own Delphi project. `NativeJson.groupproj` references 42 projects. Projects resolve the library through relative unit search paths (`..\..\src`).
+Every entry point has its own Delphi project. `NativeJson.groupproj` references 43 projects. Projects resolve the library through relative unit search paths (`..\..\src`).
 
 ## Build output
 

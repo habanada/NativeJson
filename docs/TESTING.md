@@ -25,6 +25,7 @@ The demos and `Tests/Package2` use `examples/Demos/Demo.Assert.pas`. Every check
 | `Tests/NativeJson_Pointer`, `_Patch`, `_Diff`, `_DeepEquals`, `_ObjectPatch` | RFC 6901/6902, diff, semantic equality | None |
 | `Tests/NativeJson_SystemJson` | `System.JSON` interop: conversion, exact numbers, schema validation, registered schemas, nil arguments; uses `Demo.Assert` (`RESULT` line) | Delphi (`System.JSON`, dotted unit names) |
 | `Tests/NativeJson_Cbor` | CBOR: RFC 8949 Appendix A vectors (integers, floats, strings, containers, indefinite lengths, tags), preferred and deterministic encoding, exact decimals, byte and tag wrappers, malformed and hostile input, sequences, objects, 3000 random round trips, 4000 mutated inputs; uses `Demo.Assert` | None |
+| `Tests/NativeJson_Stream` | Incremental stream reading: every input of a corpus read at block sizes 1, 2, 3, 7, 64, 4093 and 65536 bytes and compared with the string reader (valid input: same elements; malformed input: both fail), UTF-8 with and without BOM and UTF-16 in both byte orders, JSON5, `MaxElementLength`, error messages, object mapping from a stream and a file; uses `Demo.Assert` | None |
 | `Tests/NativeJson_Xml` | XML to JSON and back: mapping, options, entities, CDATA, malformed and unsafe XML (DTD entities, depth), escaping, name encoding, round trips; uses `Demo.Assert` | None |
 | `examples/Showcase/NativeJson_Showcase` | The README snippets as checks: object mapping, object patch, query chain with `Remove`/`Replace`, schema and exact numbers, code generation with external reference and OpenAPI, sequence reading, attribute validation, XML; uses `Demo.Assert` | None |
 | `Tests/NativeJsonFinalTest` | Combined feature checks | None |
@@ -120,4 +121,6 @@ CBOR, FPC 2026-11-12 (`-gh` heap trace): `NativeJson_Cbor` 219 passed, 0 failed,
 Object mapping, 40000 records as classes (NativeJson only): deserialize 1188 ms (9.9 MB/s), serialize 776 ms (15.1 MB/s).
 
 FPC 3.3.1 `-O3`, same program against `fpjson`: parse 193 ms (records), 57 ms (numbers), 93 ms (strings); mapping 1979 ms and 1427 ms.
+
+Sequence reading, the 40000 records as DOM elements one by one (Delphi 12 Win64 Release, 2026-11-14): string reader 221 ms (53.0 MB/s), stream reader with 64 KB blocks 266 ms (44.2 MB/s). FPC 3.3.1 `-O3`: 194 ms and 253 ms. The stream reader trades some speed for memory: it never holds more than one block and one element.
 

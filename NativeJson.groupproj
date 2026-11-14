@@ -11,6 +11,7 @@
         <Projects Include="Tests\NativeJson_SystemJson.dproj"/>
         <Projects Include="Tests\NativeJson_Xml.dproj"/>
         <Projects Include="Tests\NativeJson_Cbor.dproj"/>
+        <Projects Include="Tests\NativeJson_Stream.dproj"/>
         <Projects Include="examples\Showcase\NativeJson_Showcase.dproj"/>
         <Projects Include="Tests\NativeJson_Patch.dproj"/>
         <Projects Include="Tests\NativeJson_Diff.dproj"/>
@@ -116,6 +117,15 @@
     </Target>
     <Target Name="NativeJson_Cbor:Make">
         <MSBuild Projects="Tests\NativeJson_Cbor.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NativeJson_Stream">
+        <MSBuild Projects="Tests\NativeJson_Stream.dproj"/>
+    </Target>
+    <Target Name="NativeJson_Stream:Clean">
+        <MSBuild Projects="Tests\NativeJson_Stream.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NativeJson_Stream:Make">
+        <MSBuild Projects="Tests\NativeJson_Stream.dproj" Targets="Make"/>
     </Target>
     <Target Name="NativeJson_Showcase">
         <MSBuild Projects="examples\Showcase\NativeJson_Showcase.dproj"/>
@@ -433,13 +443,13 @@
         <MSBuild Projects="Tests\Package2\Test2_Json5.dproj" Targets="Make"/>
     </Target>
     <Target Name="Build">
-        <CallTarget Targets="NativeJsonFinalTest;NativeJson_QuickStart;NativeJson_Pointer;NativeJson_DeepEquals;NativeJson_Patch;NativeJson_Diff;NativeJson_ObjectPatch;TestFeatures;NativeJson_Fluent;NativeJson_Polymorphism;NativeJson_Schema;NativeJson_Tests;NativeJson_Benchmark;NativeJson_Speed;JsonDeathmatch;Demo01_Basics;Demo02_Collections;Demo03_DataTypes;Demo04_Polymorphism;Demo05_Configuration;Demo06_Practice;Demo07_Dom;Demo08_Schema;Demo09_BinaryData;Demo10_Api;Demo11_MoneyAmounts;Demo12_ValidationRules;Demo13_EdgeCases;Demo14_CodeGen;Demo15_WhatsNew;Test2_NumberFormats;Test2_NullAndEmpty;Test2_Characters;Test2_Accessors;Test2_SchemaValidator;Package3_CodeGen;NativeJson_MemoryTest;Test2_Json5;NativeJson_SystemJson;NativeJson_Xml;NativeJson_Cbor;NativeJson_Showcase"/>
+        <CallTarget Targets="NativeJsonFinalTest;NativeJson_QuickStart;NativeJson_Pointer;NativeJson_DeepEquals;NativeJson_Patch;NativeJson_Diff;NativeJson_ObjectPatch;TestFeatures;NativeJson_Fluent;NativeJson_Polymorphism;NativeJson_Schema;NativeJson_Tests;NativeJson_Benchmark;NativeJson_Speed;JsonDeathmatch;Demo01_Basics;Demo02_Collections;Demo03_DataTypes;Demo04_Polymorphism;Demo05_Configuration;Demo06_Practice;Demo07_Dom;Demo08_Schema;Demo09_BinaryData;Demo10_Api;Demo11_MoneyAmounts;Demo12_ValidationRules;Demo13_EdgeCases;Demo14_CodeGen;Demo15_WhatsNew;Test2_NumberFormats;Test2_NullAndEmpty;Test2_Characters;Test2_Accessors;Test2_SchemaValidator;Package3_CodeGen;NativeJson_MemoryTest;Test2_Json5;NativeJson_SystemJson;NativeJson_Xml;NativeJson_Cbor;NativeJson_Stream;NativeJson_Showcase"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="NativeJsonFinalTest:Clean;NativeJson_QuickStart:Clean;NativeJson_Pointer:Clean;NativeJson_DeepEquals:Clean;NativeJson_Patch:Clean;NativeJson_Diff:Clean;NativeJson_ObjectPatch:Clean;TestFeatures:Clean;NativeJson_Fluent:Clean;NativeJson_Polymorphism:Clean;NativeJson_Schema:Clean;NativeJson_Tests:Clean;NativeJson_Benchmark:Clean;NativeJson_Speed:Clean;JsonDeathmatch:Clean;Demo01_Basics:Clean;Demo02_Collections:Clean;Demo03_DataTypes:Clean;Demo04_Polymorphism:Clean;Demo05_Configuration:Clean;Demo06_Practice:Clean;Demo07_Dom:Clean;Demo08_Schema:Clean;Demo09_BinaryData:Clean;Demo10_Api:Clean;Demo11_MoneyAmounts:Clean;Demo12_ValidationRules:Clean;Demo13_EdgeCases:Clean;Demo14_CodeGen:Clean;Demo15_WhatsNew:Clean;Test2_NumberFormats:Clean;Test2_NullAndEmpty:Clean;Test2_Characters:Clean;Test2_Accessors:Clean;Test2_SchemaValidator:Clean;Package3_CodeGen:Clean;NativeJson_MemoryTest:Clean;Test2_Json5:Clean;NativeJson_SystemJson:Clean;NativeJson_Xml:Clean;NativeJson_Cbor:Clean;NativeJson_Showcase:Clean"/>
+        <CallTarget Targets="NativeJsonFinalTest:Clean;NativeJson_QuickStart:Clean;NativeJson_Pointer:Clean;NativeJson_DeepEquals:Clean;NativeJson_Patch:Clean;NativeJson_Diff:Clean;NativeJson_ObjectPatch:Clean;TestFeatures:Clean;NativeJson_Fluent:Clean;NativeJson_Polymorphism:Clean;NativeJson_Schema:Clean;NativeJson_Tests:Clean;NativeJson_Benchmark:Clean;NativeJson_Speed:Clean;JsonDeathmatch:Clean;Demo01_Basics:Clean;Demo02_Collections:Clean;Demo03_DataTypes:Clean;Demo04_Polymorphism:Clean;Demo05_Configuration:Clean;Demo06_Practice:Clean;Demo07_Dom:Clean;Demo08_Schema:Clean;Demo09_BinaryData:Clean;Demo10_Api:Clean;Demo11_MoneyAmounts:Clean;Demo12_ValidationRules:Clean;Demo13_EdgeCases:Clean;Demo14_CodeGen:Clean;Demo15_WhatsNew:Clean;Test2_NumberFormats:Clean;Test2_NullAndEmpty:Clean;Test2_Characters:Clean;Test2_Accessors:Clean;Test2_SchemaValidator:Clean;Package3_CodeGen:Clean;NativeJson_MemoryTest:Clean;Test2_Json5:Clean;NativeJson_SystemJson:Clean;NativeJson_Xml:Clean;NativeJson_Cbor:Clean;NativeJson_Stream:Clean;NativeJson_Showcase:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="NativeJsonFinalTest:Make;NativeJson_QuickStart:Make;NativeJson_Pointer:Make;NativeJson_DeepEquals:Make;NativeJson_Patch:Make;NativeJson_Diff:Make;NativeJson_ObjectPatch:Make;TestFeatures:Make;NativeJson_Fluent:Make;NativeJson_Polymorphism:Make;NativeJson_Schema:Make;NativeJson_Tests:Make;NativeJson_Benchmark:Make;NativeJson_Speed:Make;JsonDeathmatch:Make;Demo01_Basics:Make;Demo02_Collections:Make;Demo03_DataTypes:Make;Demo04_Polymorphism:Make;Demo05_Configuration:Make;Demo06_Practice:Make;Demo07_Dom:Make;Demo08_Schema:Make;Demo09_BinaryData:Make;Demo10_Api:Make;Demo11_MoneyAmounts:Make;Demo12_ValidationRules:Make;Demo13_EdgeCases:Make;Demo14_CodeGen:Make;Demo15_WhatsNew:Make;Test2_NumberFormats:Make;Test2_NullAndEmpty:Make;Test2_Characters:Make;Test2_Accessors:Make;Test2_SchemaValidator:Make;Package3_CodeGen:Make;NativeJson_MemoryTest:Make;Test2_Json5:Make;NativeJson_SystemJson:Make;NativeJson_Xml:Make;NativeJson_Cbor:Make;NativeJson_Showcase:Make"/>
+        <CallTarget Targets="NativeJsonFinalTest:Make;NativeJson_QuickStart:Make;NativeJson_Pointer:Make;NativeJson_DeepEquals:Make;NativeJson_Patch:Make;NativeJson_Diff:Make;NativeJson_ObjectPatch:Make;TestFeatures:Make;NativeJson_Fluent:Make;NativeJson_Polymorphism:Make;NativeJson_Schema:Make;NativeJson_Tests:Make;NativeJson_Benchmark:Make;NativeJson_Speed:Make;JsonDeathmatch:Make;Demo01_Basics:Make;Demo02_Collections:Make;Demo03_DataTypes:Make;Demo04_Polymorphism:Make;Demo05_Configuration:Make;Demo06_Practice:Make;Demo07_Dom:Make;Demo08_Schema:Make;Demo09_BinaryData:Make;Demo10_Api:Make;Demo11_MoneyAmounts:Make;Demo12_ValidationRules:Make;Demo13_EdgeCases:Make;Demo14_CodeGen:Make;Demo15_WhatsNew:Make;Test2_NumberFormats:Make;Test2_NullAndEmpty:Make;Test2_Characters:Make;Test2_Accessors:Make;Test2_SchemaValidator:Make;Package3_CodeGen:Make;NativeJson_MemoryTest:Make;Test2_Json5:Make;NativeJson_SystemJson:Make;NativeJson_Xml:Make;NativeJson_Cbor:Make;NativeJson_Stream:Make;NativeJson_Showcase:Make"/>
     </Target>
     <Target Name="Demos">
         <CallTarget Targets="Demo01_Basics;Demo02_Collections;Demo03_DataTypes;Demo04_Polymorphism;Demo05_Configuration;Demo06_Practice;Demo07_Dom;Demo08_Schema;Demo09_BinaryData;Demo10_Api;Demo11_MoneyAmounts;Demo12_ValidationRules;Demo13_EdgeCases"/>

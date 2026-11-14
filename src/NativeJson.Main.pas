@@ -34,6 +34,7 @@ uses
   NativeJson.Patch,
   NativeJson.Diff,
   NativeJson.Sequence,
+  NativeJson.Stream,
   NativeJson.Attributes,
   NativeJson.NamingStrategy,
   NativeJson.Serializer.Writer,
@@ -151,6 +152,10 @@ type
     class function DeserializeSequenceFromStream<T>(Stream: TStream;
       const Handler: TProc<T>; Settings: TJsonSettings = nil): Integer; static;
     class function DeserializeSequenceFromFile<T>(const FileName: string;
+      const Handler: TProc<T>; Settings: TJsonSettings = nil): Integer; static;
+    class function DeserializeSequenceIncremental<T>(Stream: TStream;
+      const Handler: TProc<T>; Settings: TJsonSettings = nil): Integer; static;
+    class function DeserializeSequenceFromFileIncremental<T>(const FileName: string;
       const Handler: TProc<T>; Settings: TJsonSettings = nil): Integer; static;
     class function DeserializeFromFile<T>(const FileName: string): T; overload; static;
     class function DeserializeFromFile<T>(const FileName: string; Settings: TJsonSettings): T; overload; static;
@@ -781,6 +786,64 @@ begin
   AStream := TFileStream.Create(FileName, fmOpenRead or fmShareDenyWrite);
   try
     Result := DeserializeSequenceFromStream<T>(AStream, Handler, Settings);
+  finally
+    AStream.Free;
+  end;
+end;
+
+class function JsonConvert.DeserializeSequenceIncremental<T>(Stream: TStream;
+  const Handler: TProc<T>; Settings: TJsonSettings): Integer;
+var
+  ElementSeq: TJsonStreamElementSequence;
+  Deserializer: TJsonDeserializer;
+  LocalSettings: TJsonSettings;
+  Element: TJsonValue;
+  InputValue: TValue;
+begin
+  if not Assigned(Handler) then raise EArgumentNilException.Create('Handler');
+  if Stream = nil then raise EArgumentNilException.Create('Stream');
+  Result := 0;
+  LocalSettings := nil;
+  if Settings = nil then
+  begin
+    LocalSettings := NewSettings;
+    Settings := LocalSettings;
+  end;
+  try
+    Deserializer := TJsonDeserializer.Create;
+    try
+      ConfigureDeserializer(Deserializer, Settings);
+      ElementSeq := TJsonStreamElementSequence.Create(Stream, Settings.Json5);
+      try
+        while ElementSeq.NextItem(Element) do
+        begin
+          try
+            InputValue := Deserializer.Deserialize(Element, System.TypeInfo(T));
+          finally
+            Element.Free;
+          end;
+          Inc(Result);
+          if InputValue.IsEmpty then Handler(Default(T)) else Handler(InputValue.AsType<T>);
+        end;
+      finally
+        ElementSeq.Free;
+      end;
+    finally
+      Deserializer.Free;
+    end;
+  finally
+    LocalSettings.Free;
+  end;
+end;
+
+class function JsonConvert.DeserializeSequenceFromFileIncremental<T>(const FileName: string;
+  const Handler: TProc<T>; Settings: TJsonSettings): Integer;
+var
+  AStream: TFileStream;
+begin
+  AStream := TFileStream.Create(FileName, fmOpenRead or fmShareDenyWrite);
+  try
+    Result := DeserializeSequenceIncremental<T>(AStream, Handler, Settings);
   finally
     AStream.Free;
   end;

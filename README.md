@@ -147,7 +147,7 @@ R    := ValidateSystemJson(RESTResponse.JSONValue, Schema);
 | Schema | Generator (2020-12), validator (Draft 7, 2019-09, 2020-12), registry, exact decimals | `Schema.*` |
 | Code generation | JSON Schema and OpenAPI 3.0/3.1 to Delphi units, external references, diagnostics | `CodeGen.*` |
 | Formats | JSON5 input, XML, CBOR, `System.JSON` interop | `Settings`, `Xml`, `Cbor`, `SystemJson` |
-| Streams | Strings, streams, files, `TBytes`; sequence reader | `Main`, `Sequence` |
+| Streams | Strings, streams, files, `TBytes`; sequence reader, also incremental for large files | `Main`, `Sequence`, `Stream` |
 
 Details and code for each area: [docs/FEATURES.md](docs/FEATURES.md).
 
@@ -159,7 +159,7 @@ Details and code for each area: [docs/FEATURES.md](docs/FEATURES.md).
 - `Benchmarks/`: benchmark and comparison programs
 - `docs/`: technical documents
 - `tools/`: build and maintenance scripts
-- `NativeJson.groupproj`: all 42 Delphi projects
+- `NativeJson.groupproj`: all 43 Delphi projects
 
 ## Build and test
 
